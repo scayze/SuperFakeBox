@@ -1,0 +1,282 @@
+@font-face {
+  font-family: Pixeled;
+  src: url('./assets/fonts/Pixeled.ttf');
+}
+
+:root {
+  --wood: #6b3410;
+  --wood-light: #a85a1c;
+  --dark: #1d0f07;
+  --yolk: #ffd21f;
+  --egg: #fff8ea;
+  --button: clamp(58px, 17vmin, 92px);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--dark);
+  color: var(--egg);
+  font: 14px/2 Pixeled, monospace;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+#game {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+svg {
+  display: block;
+  fill: currentColor;
+  shape-rendering: crispEdges;
+}
+
+button {
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--yolk);
+  outline-offset: 3px;
+}
+
+/* What works on which device */
+.for-touch,
+.uses-touch .for-keys {
+  display: none !important;
+}
+
+.uses-touch .for-touch {
+  display: inline !important;
+}
+
+/* Touch controls */
+#touch {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+
+.pad {
+  position: absolute;
+  bottom: calc(max(4vh, env(safe-area-inset-bottom)) + 4px);
+  display: none;
+  gap: 8px;
+}
+
+.uses-touch:is([data-screen='playing'], [data-screen='dead']) .pad {
+  display: flex;
+}
+
+.pad-left {
+  left: calc(env(safe-area-inset-left) + 8px);
+}
+
+.pad-right {
+  right: calc(env(safe-area-inset-right) + 8px);
+}
+
+.button {
+  display: grid;
+  place-items: center;
+  width: var(--button);
+  height: var(--button);
+  border: 3px solid rgb(255 248 234 / 0.55);
+  border-radius: 14px;
+  background: rgb(29 15 7 / 0.45);
+  color: var(--egg);
+}
+
+.button svg {
+  width: 45%;
+}
+
+.button.fire {
+  color: #ff8a5c;
+}
+
+.button.jump {
+  transform: translateY(-35%);
+}
+
+.button.active {
+  border-color: var(--yolk);
+  background: rgb(255 210 31 / 0.45);
+}
+
+@media (orientation: portrait) {
+  .pad {
+    bottom: calc(max(9vh, env(safe-area-inset-bottom)) + 4px);
+  }
+
+  .pad-left {
+    left: 5vw;
+  }
+
+  .pad-right {
+    right: 5vw;
+  }
+}
+
+/* Mute and pause */
+#tools {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 8px);
+  right: calc(env(safe-area-inset-right) + 8px);
+  display: flex;
+  gap: 8px;
+}
+
+#tools button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: rgb(29 15 7 / 0.55);
+}
+
+#tools svg {
+  width: 24px;
+}
+
+.off .on-only,
+:not(.off) > svg > .off-only {
+  display: none;
+}
+
+body:not([data-screen='playing']) #pause {
+  display: none;
+}
+
+/* Menu */
+#menu {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: min(3vh, 20px);
+  background: rgb(29 15 7 / 0.65);
+  text-align: center;
+}
+
+:is([data-screen='title'], [data-screen='paused']) #menu {
+  display: flex;
+}
+
+.egg {
+  --pixel: min(1vh, 6px);
+  width: calc(12 * var(--pixel));
+  height: calc(15 * var(--pixel));
+  background: url('./assets/graphics/player_idle.png') 0 0 / auto 100%;
+  image-rendering: pixelated;
+  animation: idle 0.5s steps(5) infinite;
+}
+
+@keyframes idle {
+  to {
+    background-position-x: calc(-60 * var(--pixel));
+  }
+}
+
+h1 {
+  margin: 0;
+  color: var(--yolk);
+  font-size: min(8vh, 9vw, 60px);
+  font-weight: normal;
+  line-height: 1.75;
+  text-shadow: 0.1em 0.1em 0 var(--dark);
+}
+
+#play {
+  min-width: 200px;
+  padding: 2px 28px 8px;
+  border: 4px solid var(--dark);
+  background: var(--wood);
+  box-shadow: inset 0 0 0 4px var(--wood-light);
+  font-size: 20px;
+}
+
+#play:hover {
+  background: #80410f;
+}
+
+#best {
+  margin: 0;
+}
+
+#best:empty {
+  display: none;
+}
+
+dl {
+  display: flex;
+  gap: 28px;
+  margin: 0;
+  font-size: 11px;
+}
+
+dt {
+  opacity: 0.75;
+}
+
+dd {
+  margin: 0;
+  color: var(--yolk);
+  font-size: 12px;
+}
+
+#restart {
+  position: absolute;
+  inset: auto 0 22%;
+  display: none;
+  margin: 0;
+  font-size: clamp(12px, 3vmin, 22px);
+  text-align: center;
+  text-shadow: 2px 2px 0 var(--dark);
+  pointer-events: none;
+}
+
+[data-screen='dead'] #restart {
+  display: block;
+  animation: appear 0.3s 0.6s both;
+}
+
+@media (orientation: portrait) {
+  #restart {
+    inset: auto 0 34%;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .egg {
+    animation: none;
+  }
+}
